@@ -56,6 +56,8 @@ export async function createProject(prevState: ProjectState, formData: FormData)
 
     revalidatePath("/admin/projects");
     revalidatePath("/projects");
+    revalidatePath("/");
+    revalidatePath("/projects/[slug]", "page");
     return { success: "Project created successfully" };
   } catch (error) {
     console.error("createProject error:", error);
@@ -95,6 +97,8 @@ export async function updateProject(id: string, prevState: ProjectState, formDat
 
     revalidatePath("/admin/projects");
     revalidatePath("/projects");
+    revalidatePath("/");
+    revalidatePath("/projects/[slug]", "page");
     return { success: "Project updated successfully" };
   } catch (error) {
     console.error("updateProject error:", error);
@@ -113,6 +117,8 @@ export async function deleteProject(id: string): Promise<ProjectState> {
 
     revalidatePath("/admin/projects");
     revalidatePath("/projects");
+    revalidatePath("/");
+    revalidatePath("/projects/[slug]", "page");
     return { success: "Project deleted successfully" };
   } catch (error) {
     console.error("deleteProject error:", error);

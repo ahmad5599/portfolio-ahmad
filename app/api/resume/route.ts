@@ -1,16 +1,45 @@
 import { generateResumePDF } from "@/lib/pdf/resume-document";
-import { publicCvData } from "@/lib/pdf/public-cv-data";
+import { prisma } from "@/lib/prisma";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const buffer = await generateResumePDF(publicCvData);
+    const [profile, experiences, educations, certifications, projects] =
+      await Promise.all([
+        prisma.profile.findFirst(),
+        prisma.experience.findMany({ orderBy: { startDate: "desc" } }),
+        prisma.education.findMany({ orderBy: { startDate: "desc" } }),
+        prisma.certification.findMany({ orderBy: { date: "desc" } }),
+        prisma.project.findMany({
+          where: { isPersonal: true },
+          orderBy: { order: "asc" },
+        }),
+      ]);
+
+    if (!profile) {
+      return new Response("Profile not found", { status: 404 });
+    }
+
+    const socials = (profile.socials ?? {}) as Record<string, string>;
+    const buffer = await generateResumePDF({
+      profile: {
+        name: profile.name,
+        title: profile.title,
+        bio: profile.bio,
+        skills: profile.skills,
+        socials,
+      },
+      experiences,
+      educations,
+      certifications,
+      projects: projects.map((project: any) => ({ ...project, techStack: [] })),
+    });
 
     const bytes = new Uint8Array(buffer);
 
-    const safeName = publicCvData.profile.name.replace(/\s+/g, "_");
+    const safeName = profile.name.replace(/\s+/g, "_");
     const filename = `${safeName}_CV.pdf`;
 
     return new Response(bytes, {

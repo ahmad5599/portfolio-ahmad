@@ -5,17 +5,28 @@ const bcrypt = require("bcryptjs");
 const prisma = new PrismaClient();
 
 async function main() {
-  const passwordHash = await bcrypt.hash("changeme", 10);
+  const adminEmail = "admin@example.com";
+  const existingAdmin = await prisma.user.findUnique({
+    where: { email: adminEmail },
+  });
+  let passwordHash = existingAdmin?.passwordHash;
+
+  if (!passwordHash) {
+    const initialPassword = process.env.ADMIN_INITIAL_PASSWORD;
+    if (!initialPassword) {
+      throw new Error("Set ADMIN_INITIAL_PASSWORD to create the seeded admin user.");
+    }
+    passwordHash = await bcrypt.hash(initialPassword, 10);
+  }
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@example.com" },
+    where: { email: adminEmail },
     update: {
-      passwordHash,
       name: "Muhammad Ahmad Hamid",
       role: "admin",
     },
     create: {
-      email: "admin@example.com",
+      email: adminEmail,
       name: "Muhammad Ahmad Hamid",
       passwordHash,
       role: "admin",
@@ -51,72 +62,7 @@ async function main() {
       order: 2,
     },
     {
-      title: "Zolvat Banking Platform",
-      slug: "zolvat-banking-platform",
-      summary: "A multi-currency banking platform with Corpay payment integration.",
-      description: "Integrated the Corpay payment gateway into Zolvat, a banking platform built with Go microservices and Vue.js, enabling send and receive capabilities for non-Euro currencies alongside existing Euro transfers.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Go", "Vue.js", "Corpay", "Microservices", "REST APIs"],
-      featured: true,
-      isPersonal: false,
-      order: 3,
-    },
-    {
-      title: "Regional Telecom Chatbot",
-      slug: "regional-telecom-chatbot",
-      summary: "Serverless Web and WhatsApp chatbot infrastructure with AWS Lambda.",
-      description: "Maintained and improved a high-traffic regional telecom chatbot for Web and WhatsApp using AWS Lambda and CloudWatch trace-level diagnostics. Built conversational flows including VIP Roaming activation while maintaining 99.9% uptime.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["AWS Lambda", "Node.js", "CloudWatch", "WhatsApp", "Serverless"],
-      featured: true,
-      isPersonal: false,
-      order: 4,
-    },
-    {
-      title: "Stripe Event Platform",
-      slug: "stripe-event-platform",
-      summary: "Event platform with Stripe Connect onboarding and account linking.",
-      description: "Built Stripe Connect onboarding and account-linking flows for an event platform, including account setup, frontend UI, and integration with the platform workflow.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Stripe Connect", "React", "Node.js", "REST APIs"],
-      featured: true,
-      isPersonal: false,
-      order: 5,
-    },
-    {
-      title: "Complaint Management System",
-      slug: "complaint-management-system",
-      summary: "Province-wide complaint management rollout across 39 field offices.",
-      description: "Led rollout of a complaint management system across 39 field stations and 9 divisions, including user provisioning, training, and dashboards for senior leadership.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Enterprise Systems", "Dashboards", "User Training", "Workflow Management"],
-      featured: true,
-      isPersonal: false,
-      order: 6,
-    },
-    {
-      title: "IT Team Issue Tracker",
-      slug: "it-team-issue-tracker",
-      summary: "Internal issue tracker and reporting workflow built with Google Sheets and custom scripts.",
-      description: "Built an in-house issue tracker for the IT team with form intake, emailed ticket IDs, tracking for items sent to the Punjab IT Board (PITB), auto-generated meeting minutes, and daily summary emails to senior officers. Built with Google Sheets and custom scripts; currently being rebuilt as a coded application.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Google Sheets", "Google Apps Script", "Workflow Automation"],
-      featured: false,
-      isPersonal: false,
-      order: 7,
-    },
-    {
-      title: "project-tree-generator",
+      title: "project-tree-generator (npm)",
       slug: "project-tree-generator",
       summary: "CLI tool that generates clean directory trees for project documentation.",
       description: "Published project-tree-generator on npm, a command-line tool that generates clean, readable directory structures for project documentation.",
@@ -126,7 +72,7 @@ async function main() {
       techStack: ["Node.js", "npm", "CLI"],
       featured: true,
       isPersonal: true,
-      order: 8,
+      order: 3,
     },
     {
       title: "Voting App Backend",
@@ -139,111 +85,7 @@ async function main() {
       techStack: ["Node.js", "Express.js", "MongoDB", "JWT", "REST APIs"],
       featured: false,
       isPersonal: true,
-      order: 9,
-    },
-    {
-      title: "CKD Diagnostic System",
-      slug: "ckd-diagnostic-system",
-      summary: "Chronic Kidney Disease diagnostic automation using Microsoft Power Platform.",
-      description: "Developed a CKD diagnostic app with Microsoft Power Platform and custom C# plugins to automate clinical data flows and reduce manual work.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Microsoft Power Platform", "C#", ".NET", "Power Apps", "Power Automate"],
-      featured: false,
-      isPersonal: false,
-      order: 10,
-    },
-    {
-      title: "Cancer Scan Admin Dashboard",
-      slug: "cancer-scan-dashboard",
-      summary: "Admin dashboard components for a cancer scan platform.",
-      description: "Built React-based admin dashboard components using Redux, Styled Components, and Ant Design for a cancer scan platform.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["React", "Redux", "Styled Components", "Ant Design"],
-      featured: false,
-      isPersonal: false,
-      order: 11,
-    },
-    {
-      title: "Logilux Event Management",
-      slug: "logilux-event-management",
-      summary: "Event management system with Laravel and Livewire.",
-      description: "Worked with QA and clients to resolve complex logic bugs and improve user experience in Logilux, an event management system built with Laravel and Livewire.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Laravel", "Livewire", "PHP", "REST APIs"],
-      featured: false,
-      isPersonal: false,
-      order: 12,
-    },
-    {
-      title: "QabarSafai App",
-      slug: "qabarsafai-app",
-      summary: "Mobile application for Grave Maintenance & Care services.",
-      description: "Built a cross-platform Flutter application with Firebase for media storage, real-time data synchronization, and serverless backend logic.",
-      image: null,
-      githubUrl: null,
-      liveUrl: "https://play.google.com/store/apps/details?id=com.qabarsafai.app&hl=en&pli=1",
-      techStack: ["Flutter", "Firebase", "Dart"],
-      featured: false,
-      isPersonal: false,
-      order: 13,
-    },
-    {
-      title: "Charity Donation Platform",
-      slug: "charity-donation-platform",
-      summary: "Web platform for charitable donations.",
-      description: "Built a secure and user-friendly charity donation platform integrating Stripe for payment processing, using Next.js 13, Tailwind CSS, Ant Design, and Firestore.",
-      image: null,
-      githubUrl: null,
-      liveUrl: "https://eid-qurbani.vercel.app/",
-      techStack: ["Next.js 13", "Tailwind CSS", "Ant Design", "Firestore", "Stripe"],
-      featured: false,
-      isPersonal: false,
-      order: 14,
-    },
-    {
-      title: "Mortgage Consulting Platform",
-      slug: "mortgage-consulting-platform",
-      summary: "Web platform for mortgage consulting services.",
-      description: "Created a mortgage consulting platform with Next.js 13 and Firebase, featuring responsive service pages and a dynamic contact form.",
-      image: null,
-      githubUrl: null,
-      liveUrl: "https://perfect-choice.vercel.app/",
-      techStack: ["Next.js 13", "Firebase", "Tailwind CSS"],
-      featured: false,
-      isPersonal: false,
-      order: 15,
-    },
-    {
-      title: "Healthcare RCM Platform",
-      slug: "healthcare-rcm-platform",
-      summary: "Revenue Cycle Management platform for healthcare.",
-      description: "Built a healthcare RCM platform using Next.js 13, Tailwind CSS, Strapi, and PostgreSQL, integrating Strapi CMS for scalable content and data management to streamline billing and revenue processes.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Next.js 13", "Tailwind CSS", "Strapi", "PostgreSQL"],
-      featured: false,
-      isPersonal: false,
-      order: 16,
-    },
-    {
-      title: "Real-Time Crypto Data Platform",
-      slug: "crypto-data-platform",
-      summary: "Real-time cryptocurrency data platform with indexed caching.",
-      description: "Built a real-time crypto data platform with Next.js 12 and Ant Design, using IndexedDB caching to reduce API calls and improve page load speed.",
-      image: null,
-      githubUrl: null,
-      liveUrl: null,
-      techStack: ["Next.js 12", "Ant Design", "IndexedDB", "REST APIs"],
-      featured: false,
-      isPersonal: false,
-      order: 17,
+      order: 4,
     },
   ];
 
@@ -591,6 +433,7 @@ By combining low-code application development with custom C# plugins, teams can 
         linkedin: "https://www.linkedin.com/in/muhammad-ahmad-hamid/",
         email: "ahmadhamid3244@gmail.com",
         phone: "+923494468978",
+        location: "Lahore, Pakistan",
         portfolio: "https://muhammad-ahmad-hamid.netlify.app"
       }
     }
@@ -676,17 +519,7 @@ By combining low-code application development with custom C# plugins, teams can 
     }
   });
 
-  const contact = await prisma.contact.create({
-    data: {
-      name: "Test Sender",
-      email: "sender@example.com",
-      message: "This is a seeded contact message.",
-      read: false,
-      replied: false,
-    },
-  });
-
-  console.log({ admin: admin.email, projectsSeeded: projects.length, blog: "hello-world", contact: contact.id });
+  console.log({ admin: admin.email, projectsSeeded: projects.length, blog: blogs[0]?.slug });
 }
 
 main()

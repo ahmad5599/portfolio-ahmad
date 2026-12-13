@@ -6,7 +6,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = env.nextauthUrl || "https://ahmadhamid.vercel.app";
 
   const [projects, posts] = await Promise.all([
-    prisma.project.findMany({ select: { slug: true, updatedAt: true } }),
+    prisma.project.findMany({
+      where: { isPersonal: true },
+      select: { slug: true, updatedAt: true },
+    }),
     prisma.blogPost.findMany({
       where: { published: true },
       select: { slug: true, updatedAt: true },

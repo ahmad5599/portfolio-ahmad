@@ -24,11 +24,12 @@ export default async function ProjectsPage({
 
   const [projects, totalCount] = await Promise.all([
     prisma.project.findMany({
+      where: { isPersonal: true },
       orderBy: { order: "asc" },
       skip,
       take: limit,
     }),
-    prisma.project.count(),
+    prisma.project.count({ where: { isPersonal: true } }),
   ]);
 
   const totalPages = Math.ceil(totalCount / limit);

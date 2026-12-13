@@ -8,11 +8,12 @@ import Link from "next/link";
 export const revalidate = 3600; // Revalidate every hour
 
 export default async function HomePage() {
-  const [featuredProjects, recentPosts] = await Promise.all([
+  const [profile, featuredProjects, recentPosts] = await Promise.all([
+    prisma.profile.findFirst(),
     prisma.project.findMany({
-      where: { featured: true },
+      where: { isPersonal: true },
       orderBy: { order: "asc" },
-      take: 3,
+      take: 4,
     }),
     prisma.blogPost.findMany({
       where: { published: true },
@@ -21,6 +22,15 @@ export default async function HomePage() {
     }),
   ]);
 
+  if (!profile) {
+    return (
+      <div className="container mx-auto px-4 py-16 text-center">
+        <h1 className="text-2xl font-bold">Profile not found</h1>
+        <p>Please add profile information in the admin panel.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-16 pb-16">
       {/* Hero Section */}
@@ -28,10 +38,10 @@ export default async function HomePage() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(45%_40%_at_50%_60%,rgba(120,119,198,0.1),rgba(255,255,255,0))]" />
         <MotionWrapper className="mx-auto max-w-3xl space-y-6">
           <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-foreground">
-            Building digital products with purpose.
+            {profile.title}
           </h1>
           <p className="mx-auto max-w-[700px] text-lg text-muted-foreground md:text-xl">
-            I'm Muhammad Ahmad Hamid, a Full Stack Developer passionate about building accessible, pixel-perfect, and performant web experiences.
+            {profile.bio}
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button asChild size="lg" className="h-12 px-8 text-base">
