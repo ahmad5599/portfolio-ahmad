@@ -1,5 +1,5 @@
 [build]
-  command = "npx prisma generate && pnpm run build"
+  command = "npx prisma generate && npx prisma db seed && pnpm run build"
   publish = ".next"
 
 [build.environment]
