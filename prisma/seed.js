@@ -25,17 +25,30 @@ async function main() {
   // Projects
   const projects = [
     {
-      title: "Personal Portfolio",
+      title: "portfolio-ahmad",
       slug: "personal-portfolio",
-      summary: "An interactive 3D portfolio built with Next.js and Three.js.",
-      description: "Built an interactive personal portfolio with Next.js, Three.js, React, and Tailwind CSS to showcase projects and technical experience.",
+      summary: "Next.js 15, TypeScript, Prisma and PostgreSQL portfolio with an admin CMS, contact form protection and on-demand CV PDFs.",
+      description: "Built a portfolio with Next.js, TypeScript, Prisma, and PostgreSQL, including an admin CMS, contact form protection, and on-demand CV PDF generation.",
       image: null,
       githubUrl: "https://github.com/ahmad5599/portfolio-ahmad",
-      liveUrl: "https://ahmadhamid.vercel.app",
-      techStack: ["Next.js", "Three.js", "React", "Tailwind CSS", "Prisma"],
+      liveUrl: "https://muhammad-ahmad-hamid.netlify.app",
+      techStack: ["Next.js 15", "TypeScript", "Prisma", "PostgreSQL"],
       featured: true,
       isPersonal: true,
       order: 1,
+    },
+    {
+      title: "mysql-mcp-server",
+      slug: "mysql-mcp-server",
+      summary: "Model Context Protocol server that lets AI assistants query SQL databases (MySQL, MariaDB, PostgreSQL, SQLite).",
+      description: "Built a Model Context Protocol server that lets AI assistants query MySQL, MariaDB, PostgreSQL, and SQLite databases.",
+      image: null,
+      githubUrl: "https://github.com/ahmad5599/mysql-mcp-server",
+      liveUrl: null,
+      techStack: ["Model Context Protocol", "MySQL", "MariaDB", "PostgreSQL", "SQLite"],
+      featured: true,
+      isPersonal: true,
+      order: 2,
     },
     {
       title: "Zolvat Banking Platform",
@@ -48,7 +61,7 @@ async function main() {
       techStack: ["Go", "Vue.js", "Corpay", "Microservices", "REST APIs"],
       featured: true,
       isPersonal: false,
-      order: 2,
+      order: 3,
     },
     {
       title: "Regional Telecom Chatbot",
@@ -61,7 +74,7 @@ async function main() {
       techStack: ["AWS Lambda", "Node.js", "CloudWatch", "WhatsApp", "Serverless"],
       featured: true,
       isPersonal: false,
-      order: 3,
+      order: 4,
     },
     {
       title: "Stripe Event Platform",
@@ -74,25 +87,38 @@ async function main() {
       techStack: ["Stripe Connect", "React", "Node.js", "REST APIs"],
       featured: true,
       isPersonal: false,
-      order: 4,
+      order: 5,
     },
     {
       title: "Complaint Management System",
       slug: "complaint-management-system",
       summary: "Province-wide complaint management rollout across 39 field offices.",
-      description: "Led technical rollout of a complaint management system across 39 field stations and 9 divisions, including user provisioning, training, dashboards, complaint routing, escalation workflows, and digitized records.",
+      description: "Led rollout of a complaint management system across 39 field stations and 9 divisions, including user provisioning, training, and dashboards for senior leadership.",
       image: null,
       githubUrl: null,
       liveUrl: null,
       techStack: ["Enterprise Systems", "Dashboards", "User Training", "Workflow Management"],
       featured: true,
       isPersonal: false,
-      order: 5,
+      order: 6,
+    },
+    {
+      title: "IT Team Issue Tracker",
+      slug: "it-team-issue-tracker",
+      summary: "Internal issue tracker and reporting workflow built with Google Sheets and custom scripts.",
+      description: "Built an in-house issue tracker for the IT team with form intake, emailed ticket IDs, tracking for items sent to the Punjab IT Board (PITB), auto-generated meeting minutes, and daily summary emails to senior officers. Built with Google Sheets and custom scripts; currently being rebuilt as a coded application.",
+      image: null,
+      githubUrl: null,
+      liveUrl: null,
+      techStack: ["Google Sheets", "Google Apps Script", "Workflow Automation"],
+      featured: false,
+      isPersonal: false,
+      order: 7,
     },
     {
       title: "project-tree-generator",
       slug: "project-tree-generator",
-      summary: "An npm CLI tool that generates clean directory trees for project documentation.",
+      summary: "CLI tool that generates clean directory trees for project documentation.",
       description: "Published project-tree-generator on npm, a command-line tool that generates clean, readable directory structures for project documentation.",
       image: null,
       githubUrl: "https://github.com/ahmad5599/project-tree-generator",
@@ -100,12 +126,12 @@ async function main() {
       techStack: ["Node.js", "npm", "CLI"],
       featured: true,
       isPersonal: true,
-      order: 6,
+      order: 8,
     },
     {
       title: "Voting App Backend",
       slug: "voting-app-backend",
-      summary: "A secure REST API with Node.js, Express, MongoDB and JWT authentication.",
+      summary: "Secure REST API with Node.js, Express, MongoDB and JWT authentication.",
       description: "Designed a secure voting backend using Node.js, Express.js, MongoDB, JWT authentication, and RESTful APIs.",
       image: null,
       githubUrl: "https://github.com/ahmad5599/Voting-Node-App",
@@ -113,7 +139,7 @@ async function main() {
       techStack: ["Node.js", "Express.js", "MongoDB", "JWT", "REST APIs"],
       featured: false,
       isPersonal: true,
-      order: 7,
+      order: 9,
     },
     {
       title: "CKD Diagnostic System",
@@ -126,7 +152,7 @@ async function main() {
       techStack: ["Microsoft Power Platform", "C#", ".NET", "Power Apps", "Power Automate"],
       featured: false,
       isPersonal: false,
-      order: 8,
+      order: 10,
     },
     {
       title: "Cancer Scan Admin Dashboard",
@@ -139,7 +165,7 @@ async function main() {
       techStack: ["React", "Redux", "Styled Components", "Ant Design"],
       featured: false,
       isPersonal: false,
-      order: 9,
+      order: 11,
     },
     {
       title: "Logilux Event Management",
@@ -152,7 +178,7 @@ async function main() {
       techStack: ["Laravel", "Livewire", "PHP", "REST APIs"],
       featured: false,
       isPersonal: false,
-      order: 10,
+      order: 12,
     },
     {
       title: "QabarSafai App",
@@ -165,7 +191,7 @@ async function main() {
       techStack: ["Flutter", "Firebase", "Dart"],
       featured: false,
       isPersonal: false,
-      order: 11,
+      order: 13,
     },
     {
       title: "Charity Donation Platform",
@@ -178,7 +204,7 @@ async function main() {
       techStack: ["Next.js 13", "Tailwind CSS", "Ant Design", "Firestore", "Stripe"],
       featured: false,
       isPersonal: false,
-      order: 12,
+      order: 14,
     },
     {
       title: "Mortgage Consulting Platform",
@@ -191,7 +217,7 @@ async function main() {
       techStack: ["Next.js 13", "Firebase", "Tailwind CSS"],
       featured: false,
       isPersonal: false,
-      order: 13,
+      order: 15,
     },
     {
       title: "Healthcare RCM Platform",
@@ -204,7 +230,7 @@ async function main() {
       techStack: ["Next.js 13", "Tailwind CSS", "Strapi", "PostgreSQL"],
       featured: false,
       isPersonal: false,
-      order: 14,
+      order: 16,
     },
     {
       title: "Real-Time Crypto Data Platform",
@@ -217,7 +243,7 @@ async function main() {
       techStack: ["Next.js 12", "Ant Design", "IndexedDB", "REST APIs"],
       featured: false,
       isPersonal: false,
-      order: 15,
+      order: 17,
     },
   ];
 
@@ -552,10 +578,10 @@ By combining low-code application development with custom C# plugins, teams can 
     data: {
       name: "Muhammad Ahmad Hamid",
       title: "Full-Stack Software Engineer | React/Next.js, Node.js, AWS, Payments",
-      bio: "Full-stack software engineer with 4 years of experience building web platforms and serverless backends across fintech, healthcare, and telecom. Strong in React/Next.js, Node.js, and AWS Lambda, with hands-on work in payment integrations including Stripe Connect and Corpay. Led the rollout of a province-wide enterprise system across 39 field offices.",
+      bio: "Full-stack software engineer with 4 years of experience building web platforms and serverless backends across fintech, healthcare, and telecom. Strong in React/Next.js, Node.js, and AWS Lambda, with hands-on work in payment integrations (Stripe Connect, Corpay) and Go microservices. Looking for part-time remote contract work.",
       skills: [
         "React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "Redux Toolkit", "React Query",
-        "Vue.js", "Tailwind CSS", "Ant Design", "Node.js", "Express.js", "Go", "PHP", "Laravel",
+        "Vue.js", "Tailwind CSS", "Ant Design", "Node.js", "Express.js", "Go", "Python", "PHP", "Laravel",
         "RESTful APIs", "PostgreSQL", "MySQL", "SQL Server", "MongoDB", "Firestore", "Prisma",
         "Sequelize", "AWS Lambda", "Amazon CloudWatch", "Docker", "GitLab CI", "Jest", "DeepSource",
         "Git", "Stripe Connect", "Corpay", "Microsoft Power Platform", "C#"
@@ -565,7 +591,7 @@ By combining low-code application development with custom C# plugins, teams can 
         linkedin: "https://www.linkedin.com/in/muhammad-ahmad-hamid/",
         email: "ahmadhamid3244@gmail.com",
         phone: "+923494468978",
-        portfolio: "http://muhammad-ahmad-hamid.netlify.app"
+        portfolio: "https://muhammad-ahmad-hamid.netlify.app"
       }
     }
   });
@@ -574,31 +600,20 @@ By combining low-code application development with custom C# plugins, teams can 
   await prisma.experience.deleteMany({});
   const experiences = [
     {
-      position: "IT/AI Officer (Sub-Inspector)",
-      company: "Punjab Counter Narcotics Force",
-      location: "Lahore, Pakistan",
-      startDate: new Date("2026-08-01"),
-      description: "Led rollout of a complaint management system across 39 field stations and 9 divisions, including user provisioning, training, and dashboards for senior leadership.\n\n" +
-        "Grew digitized FIR records by 69% (498 to 844) through user training and daily technical support.\n\n" +
-        "Coordinated technical reviews with the Punjab Information Technology Board (PITB) on enterprise portals and improved complaint routing and escalation workflows.",
-      technologies: ["Enterprise Systems", "Dashboards", "Workflow Management", "User Training", "Microsoft Power Platform"],
-      order: 1
-    },
-    {
       position: "MERN Stack Developer",
-      company: "Micro Data Tech Solutions",
+      company: "Micro Data Tech Solutions (now ARZ Tech)",
       location: "Lahore, Pakistan",
       startDate: new Date("2024-11-01"),
       endDate: new Date("2026-08-01"),
-      description: "Integrated the Corpay payment gateway into Zolvat, a multi-currency banking platform built with Go microservices and Vue.js, enabling non-Euro send and receive alongside existing Euro transfers.\n\n" +
-        "Built Stripe Connect onboarding and account-linking flows for an event platform, including frontend UI work.\n\n" +
-        "Maintained serverless AWS Lambda backends for a high-traffic regional telecom chatbot on Web and WhatsApp, using CloudWatch trace-level diagnostics to resolve production errors and maintain 99.9% uptime. Built conversational flows such as VIP Roaming activation.\n\n" +
-        "Set up an automated testing pipeline with Jest, DeepSource, and GitLab CI to improve code quality and test coverage.\n\n" +
-        "Built admin dashboard components for a cancer scan platform using React, Redux, Styled Components, and Ant Design.\n\n" +
-        "Developed a Chronic Kidney Disease diagnostic app on Microsoft Power Platform with custom C# plugins to automate clinical data flows.\n\n" +
-        "Worked with QA and clients to resolve complex logic bugs in Logilux, an event management system built with Laravel and Livewire.",
+      description: "- Integrated the Corpay payment gateway into a multi-currency banking platform built with Go microservices and Vue.js, enabling non-Euro send and receive alongside existing Euro transfers.\n" +
+        "- Built Stripe Connect onboarding and account-linking flows for an event platform, including frontend UI work.\n" +
+        "- Maintained serverless AWS Lambda backends for a high-traffic regional telecom chatbot on Web and WhatsApp, using CloudWatch trace-level diagnostics to resolve production errors and keep 99.9% uptime. Built and scaled conversational flows such as VIP Roaming activation.\n" +
+        "- Set up an automated testing pipeline with Jest, DeepSource, and GitLab CI to raise code quality and test coverage.\n" +
+        "- Built admin dashboard components for a cancer scan platform using React, Redux, Styled Components, and Ant Design.\n" +
+        "- Developed a Chronic Kidney Disease diagnostic app on Microsoft Power Platform with custom C# plugins to automate clinical data flows.\n" +
+        "- Worked with QA and clients to resolve complex logic bugs in an event management system built with Laravel and Livewire.",
       technologies: ["React", "Redux", "Ant Design", "Jest", "GitLab CI", "Stripe", "Corpay", "AWS Lambda", "CloudWatch", "Power Platform", "C#", "Go", "Vue.js", "Laravel", "Livewire"],
-      order: 2
+      order: 1
     },
     {
       position: "Software Engineer",
@@ -606,21 +621,20 @@ By combining low-code application development with custom C# plugins, teams can 
       location: "Lahore, Pakistan",
       startDate: new Date("2024-02-01"),
       endDate: new Date("2024-08-01"),
-      description: "Developed a Flutter mobile app QabarSafai App (for Grave Maintenance & Care services), using Firebase for media uploads, real-time data, and serverless backend logic.\n\n" +
-        "Built a charity donation platform with Next.js 13, Tailwind CSS, Ant Design, Firestore, and Stripe for secure payment processing.\n\n" +
-        "Created a mortgage consulting platform with Next.js 13 and Firebase, featuring responsive service pages and a dynamic contact form.",
+      description: "- Built the QabarSafai Flutter mobile app with Firebase for media storage, real-time sync, and serverless logic.\n" +
+        "- Delivered a charity donation platform (Next.js 13, Firestore, Stripe) and a mortgage consulting platform (Next.js 13, Firebase).",
       technologies: ["Flutter", "Firebase", "Next.js", "Tailwind CSS", "Ant Design", "Firestore", "Stripe"],
-      order: 3
+      order: 2
     },
     {
-      position: "Freelance Full Stack Developer",
-      company: "Fiverr",
-      location: "Remote",
+      position: "Freelance Full-Stack Developer",
+      company: "Self-employed",
+      location: null,
       startDate: new Date("2023-09-01"),
       endDate: new Date("2024-01-01"),
-      description: "Built a healthcare RCM platform using Next.js 13, Tailwind CSS, Strapi, and PostgreSQL, integrating Strapi CMS for scalable content and data management.",
+      description: "- Delivered a healthcare Revenue Cycle Management web app for a referred client using Next.js 13, Strapi CMS, and PostgreSQL.",
       technologies: ["Next.js", "Tailwind CSS", "Strapi", "PostgreSQL"],
-      order: 4
+      order: 3
     },
     {
       position: "Junior Web Developer",
@@ -628,9 +642,9 @@ By combining low-code application development with custom C# plugins, teams can 
       location: "Lahore, Pakistan",
       startDate: new Date("2022-12-01"),
       endDate: new Date("2023-08-01"),
-      description: "Built a crypto data platform with Next.js 12, Tailwind CSS, and Ant Design, reducing API calls by using IndexedDB caching for faster load times.",
+      description: "- Built a real-time crypto data platform with Next.js 12 and Ant Design, using IndexedDB caching to cut API calls and speed up page loads.",
       technologies: ["Next.js", "Tailwind CSS", "Ant Design", "IndexedDB"],
-      order: 5
+      order: 4
     }
   ];
 
@@ -642,7 +656,7 @@ By combining low-code application development with custom C# plugins, teams can 
   await prisma.education.deleteMany({});
   await prisma.education.create({
     data: {
-      degree: "Bachelor's in Information Technology (BSIT)",
+      degree: "BSIT",
       institution: "University of the Punjab",
       location: "Lahore, Pakistan",
       startDate: new Date("2019-01-01"),

@@ -77,7 +77,7 @@ export default function ResumeClient() {
           <div>
             <h2 className="text-lg font-semibold text-foreground">Full Curriculum Vitae</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Complete CV with all projects, experience, education, and certifications. This is also the public download available on your About page.
+              Complete CV with the selected projects, experience, education, and certifications. This is also the public download available on your About page.
             </p>
           </div>
           <DownloadButton url="/api/resume" filename="CV.pdf" label="Download CV" variant="primary" />
@@ -121,7 +121,7 @@ export default function ResumeClient() {
       </div>
 
       <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-        <strong className="text-foreground">How it works:</strong> Every download generates a fresh PDF directly from your database. Add a new project or certification in the admin panel and the next download will automatically include it — no manual updates needed.
+        <strong className="text-foreground">How it works:</strong> Every download generates a fresh PDF from your database. The full CV includes its four selected projects; tailored resumes include projects relevant to each role. Profile, experience, education, and certification data update from the database.
       </div>
     </div>
   );
