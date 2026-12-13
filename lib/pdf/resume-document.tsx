@@ -26,6 +26,7 @@ export interface ResumeProfile {
   title: string;
   bio: string;
   skills: string[];
+  skillGroups?: { label: string; skills: string[] }[];
   socials?: {
     email?: string;
     phone?: string;
@@ -83,11 +84,15 @@ export interface ResumeDocumentProps {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
-function formatDate(date: Date): string {
+function formatMonthYear(date: Date): string {
   return new Date(date).toLocaleDateString("en-US", {
     month: "short",
     year: "numeric",
   });
+}
+
+function formatYear(date: Date): string {
+  return String(new Date(date).getFullYear());
 }
 
 /** Strip markdown bullets/bold for plain PDF text */
@@ -136,6 +141,10 @@ const styles = StyleSheet.create({
   headerContact: {
     fontSize: 9,
     color: C.muted,
+    flexDirection: "column",
+    gap: 2,
+  },
+  contactRow: {
     flexDirection: "row",
     flexWrap: "wrap",
     gap: 4,
@@ -143,11 +152,6 @@ const styles = StyleSheet.create({
   headerContactItem: {
     fontSize: 9,
     color: C.muted,
-  },
-  headerSep: {
-    fontSize: 9,
-    color: C.rule,
-    marginHorizontal: 2,
   },
   // ── Section ──
   section: {
@@ -157,7 +161,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: "bold",
     color: C.black,
-    textTransform: "uppercase",
     letterSpacing: 0.8,
     marginBottom: 4,
     paddingBottom: 3,
@@ -236,24 +239,35 @@ function Divider() {
 
 function ContactLine({ profile }: { profile: ResumeProfile }) {
   const socials = (profile.socials ?? {}) as Record<string, string>;
-  const items: string[] = [];
-  if (socials.email) items.push(socials.email);
-  if (socials.phone) items.push(socials.phone);
-  if (socials.location) items.push(socials.location);
-  if (socials.linkedin) items.push(socials.linkedin.replace(/^https?:\/\//, ""));
-  if (socials.github) items.push(socials.github.replace(/^https?:\/\//, ""));
-  if (socials.portfolio) items.push(socials.portfolio.replace(/^https?:\/\//, ""));
+  const primaryItems = [socials.location, socials.email, socials.phone].filter(
+    (item): item is string => Boolean(item)
+  );
+  const linkItems = [socials.linkedin, socials.github, socials.portfolio]
+    .filter((item): item is string => Boolean(item))
+    .map((item) => item.replace(/^https?:\/\//, ""));
 
-  if (items.length === 0) return null;
+  if (primaryItems.length + linkItems.length === 0) return null;
 
   return (
     <View style={styles.headerContact}>
-      {items.map((item, i) => (
-        <React.Fragment key={i}>
-          <Text style={styles.headerContactItem}>{item}</Text>
-          {i < items.length - 1 && <Text style={styles.headerSep}> | </Text>}
-        </React.Fragment>
-      ))}
+      {primaryItems.length > 0 && (
+        <View style={styles.contactRow}>
+          {primaryItems.map((item, i) => (
+            <Text key={item} style={styles.headerContactItem}>
+              {item}{i < primaryItems.length - 1 ? " |" : ""}
+            </Text>
+          ))}
+        </View>
+      )}
+      {linkItems.length > 0 && (
+        <View style={styles.contactRow}>
+          {linkItems.map((item, i) => (
+            <Text key={item} style={styles.headerContactItem}>
+              {item}{i < linkItems.length - 1 ? " |" : ""}
+            </Text>
+          ))}
+        </View>
+      )}
     </View>
   );
 }
@@ -266,9 +280,9 @@ function ExperienceSection({ experiences }: { experiences: ResumeExperience[] })
   if (!experiences.length) return null;
   return (
     <View style={styles.section}>
-      <SectionTitle>Work Experience</SectionTitle>
+      <SectionTitle>Experience</SectionTitle>
       {experiences.map((exp, i) => {
-        const dateRange = `${formatDate(exp.startDate)} - ${exp.endDate ? formatDate(exp.endDate) : "Present"}`;
+        const dateRange = `${formatMonthYear(exp.startDate)} – ${exp.endDate ? formatMonthYear(exp.endDate) : "Present"}`;
         const lines = exp.description
           ? stripMarkdown(exp.description)
               .split("\n")
@@ -281,10 +295,12 @@ function ExperienceSection({ experiences }: { experiences: ResumeExperience[] })
               <Text style={styles.entryTitle}>{exp.position}</Text>
               <Text style={styles.entryDate}>{dateRange}</Text>
             </View>
-            <Text style={styles.entrySub}>
-              {exp.company}
-              {exp.location ? `, ${exp.location}` : ""}
-            </Text>
+            {Boolean(exp.company || exp.location) && (
+              <Text style={styles.entrySub}>
+                {exp.company}
+                {exp.location ? `, ${exp.location}` : ""}
+              </Text>
+            )}
             {lines.map((line, li) => (
               <Text key={li} style={line.startsWith("•") ? styles.entryBullet : styles.entryBody}>
                 {line}
@@ -302,13 +318,19 @@ function ExperienceSection({ experiences }: { experiences: ResumeExperience[] })
   );
 }
 
-function EducationSection({ educations }: { educations: ResumeEducation[] }) {
-  if (!educations.length) return null;
+function EducationAndCertificationsSection({
+  educations,
+  certifications,
+}: {
+  educations: ResumeEducation[];
+  certifications: ResumeCertification[];
+}) {
+  if (!educations.length && !certifications.length) return null;
   return (
     <View style={styles.section}>
-      <SectionTitle>Education</SectionTitle>
+      <SectionTitle>Education and Certifications</SectionTitle>
       {educations.map((edu, i) => {
-        const dateRange = `${formatDate(edu.startDate)} - ${edu.endDate ? formatDate(edu.endDate) : "Present"}`;
+        const dateRange = `${formatYear(edu.startDate)} – ${edu.endDate ? formatYear(edu.endDate) : "Present"}`;
         return (
           <View key={i} style={styles.entry}>
             <View style={styles.entryRow}>
@@ -325,6 +347,11 @@ function EducationSection({ educations }: { educations: ResumeEducation[] }) {
           </View>
         );
       })}
+      {certifications.map((cert, i) => (
+        <View key={`cert-${i}`} style={styles.entry}>
+          <Text style={styles.entryBody}>{cert.name} (certificate)</Text>
+        </View>
+      ))}
     </View>
   );
 }
@@ -332,8 +359,8 @@ function EducationSection({ educations }: { educations: ResumeEducation[] }) {
 function ProjectsSection({ projects }: { projects: ResumeProject[] }) {
   if (!projects.length) return null;
   return (
-    <View style={styles.section}>
-      <SectionTitle>Projects</SectionTitle>
+    <View style={styles.section} wrap={false}>
+      <SectionTitle>Projects and Open Source</SectionTitle>
       {projects.map((proj, i) => (
         <View key={i} style={styles.entry}>
           <View style={styles.entryRow}>
@@ -351,24 +378,6 @@ function ProjectsSection({ projects }: { projects: ResumeProject[] }) {
               Tech: {proj.techStack.join(", ")}
             </Text>
           )}
-        </View>
-      ))}
-    </View>
-  );
-}
-
-function CertificationsSection({ certifications }: { certifications: ResumeCertification[] }) {
-  if (!certifications.length) return null;
-  return (
-    <View style={styles.section}>
-      <SectionTitle>Awards &amp; Achievements</SectionTitle>
-      {certifications.map((cert, i) => (
-        <View key={i} style={styles.entry}>
-          <View style={styles.entryRow}>
-            <Text style={styles.entryTitle}>{cert.name}</Text>
-            <Text style={styles.entryDate}>{formatDate(cert.date)}</Text>
-          </View>
-          <Text style={styles.entrySub}>{cert.issuer}</Text>
         </View>
       ))}
     </View>
@@ -416,30 +425,38 @@ export function ResumeDocument({
         {/* ── Professional Summary ── */}
         {profile.bio && (
           <View style={styles.section}>
-            <SectionTitle>Professional Summary</SectionTitle>
+            <SectionTitle>Summary</SectionTitle>
             <Text style={styles.entryBody}>{profile.bio}</Text>
           </View>
         )}
 
         {/* ── Skills ── */}
-        {profile.skills.length > 0 && (
+        {(profile.skillGroups?.length || profile.skills.length > 0) && (
           <View style={styles.section}>
             <SectionTitle>Skills</SectionTitle>
-            <Text style={styles.skillsRow}>{profile.skills.join("  |  ")}</Text>
+            {profile.skillGroups?.length ? (
+              profile.skillGroups.map((group) => (
+                <Text key={group.label} style={styles.skillsRow}>
+                  {group.label}: {group.skills.join(", ")}
+                </Text>
+              ))
+            ) : (
+              <Text style={styles.skillsRow}>{profile.skills.join("  |  ")}</Text>
+            )}
           </View>
         )}
 
         {/* ── Work Experience ── */}
         <ExperienceSection experiences={experiences} />
 
-        {/* ── Education ── */}
-        <EducationSection educations={educations} />
-
         {/* ── Projects ── */}
         <ProjectsSection projects={projects} />
 
-        {/* ── Awards & Achievements (from certifications) ── */}
-        <CertificationsSection certifications={certifications} />
+        {/* ── Education and certifications ── */}
+        <EducationAndCertificationsSection
+          educations={educations}
+          certifications={certifications}
+        />
 
         {/* ── Languages ── */}
         {profile.socials?.languages && (
@@ -447,12 +464,12 @@ export function ResumeDocument({
         )}
 
         {/* ── Footer ── */}
-        <View style={styles.footer} fixed>
-          <Text style={styles.footerText}>{profile.name}</Text>
-          <Text style={styles.footerText}>
-            {fieldLabel ? `Tailored for: ${fieldLabel}` : "Curriculum Vitae"}
-          </Text>
-        </View>
+        {fieldLabel && (
+          <View style={styles.footer} fixed>
+            <Text style={styles.footerText}>{profile.name}</Text>
+            <Text style={styles.footerText}>Tailored for: {fieldLabel}</Text>
+          </View>
+        )}
       </Page>
     </Document>
   );
