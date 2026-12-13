@@ -27,80 +27,145 @@ async function main() {
     {
       title: "Personal Portfolio",
       slug: "personal-portfolio",
-      summary: "A responsive personal portfolio built with Next.js and Three.js.",
-      description: "Developed a responsive personal portfolio using Next.js, Three.js, React Hooks, and Tailwind CSS, showcasing projects and technical skills with interactive 3D elements.",
+      summary: "An interactive 3D portfolio built with Next.js and Three.js.",
+      description: "Built an interactive personal portfolio with Next.js, Three.js, React, and Tailwind CSS to showcase projects and technical experience.",
       image: null,
-      githubUrl: "https://github.com/ahmad5599",
-      liveUrl: "http://ahmadhamid.vercel.app",
-      techStack: ["Next.js", "Three.js", "React Hooks", "Tailwind CSS"],
+      githubUrl: "https://github.com/ahmad5599/portfolio-ahmad",
+      liveUrl: "https://ahmadhamid.vercel.app",
+      techStack: ["Next.js", "Three.js", "React", "Tailwind CSS", "Prisma"],
       featured: true,
       isPersonal: true,
       order: 1,
     },
     {
-      title: "Voting App Backend",
-      slug: "voting-app-backend",
-      summary: "A scalable voting backend built with Node.js and MongoDB.",
-      description: "Designed a scalable voting Backend using Node.js, MongoDB, JWT authentication, and RESTful APIs with Express.js for secure, reliable, and efficient data communication.",
-      image: null,
-      githubUrl: "https://github.com/ahmad5599/Voting-Node-App",
-      liveUrl: null,
-      techStack: ["Node.js", "MongoDB", "JWT", "RESTful APIs", "Express.js"],
-      featured: true,
-      isPersonal: true,
-      order: 2,
-    },
-    {
-      title: "project-tree-generator",
-      slug: "project-tree-generator",
-      summary: "An NPM CLI tool to generate clean, visual folder structures for project documentation.",
-      description: "Published project-tree-generator on NPM, a CLI tool to generate clean, visual folder structures for project documentation.",
-      image: null,
-      githubUrl: "https://github.com/ahmad5599/project-tree-generator",
-      liveUrl: "https://www.npmjs.com/package/project-tree-generator",
-      techStack: ["Node.js", "NPM", "CLI"],
-      featured: true,
-      isPersonal: true,
-      order: 3,
-    },
-    {
-      title: "CKD Diagnostic System",
-      slug: "ckd-diagnostic-system",
-      summary: "Diagnostic system for Chronic Kidney Disease using Power Platform.",
-      description: "Developed a diagnostic system for Chronic Kidney Disease (CKD) using Microsoft Power Platform (Power Apps, Power Automate, Model-Driven Apps) and custom C# plugins for complex logic, helping improve diagnostic workflow and reduce manual errors compared to traditional methods.",
+      title: "Zolvat Banking Platform",
+      slug: "zolvat-banking-platform",
+      summary: "A multi-currency banking platform with Corpay payment integration.",
+      description: "Integrated the Corpay payment gateway into Zolvat, a banking platform built with Go microservices and Vue.js, enabling send and receive capabilities for non-Euro currencies alongside existing Euro transfers.",
       image: null,
       githubUrl: null,
       liveUrl: null,
-      techStack: ["Microsoft Power Platform", "Power Apps", "Power Automate", "Model-Driven Apps", "C#", ".NET"],
-      featured: false,
+      techStack: ["Go", "Vue.js", "Corpay", "Microservices", "REST APIs"],
+      featured: true,
+      isPersonal: false,
+      order: 2,
+    },
+    {
+      title: "Regional Telecom Chatbot",
+      slug: "regional-telecom-chatbot",
+      summary: "Serverless Web and WhatsApp chatbot infrastructure with AWS Lambda.",
+      description: "Maintained and improved a high-traffic regional telecom chatbot for Web and WhatsApp using AWS Lambda and CloudWatch trace-level diagnostics. Built conversational flows including VIP Roaming activation while maintaining 99.9% uptime.",
+      image: null,
+      githubUrl: null,
+      liveUrl: null,
+      techStack: ["AWS Lambda", "Node.js", "CloudWatch", "WhatsApp", "Serverless"],
+      featured: true,
+      isPersonal: false,
+      order: 3,
+    },
+    {
+      title: "Stripe Event Platform",
+      slug: "stripe-event-platform",
+      summary: "Event platform with Stripe Connect onboarding and account linking.",
+      description: "Built Stripe Connect onboarding and account-linking flows for an event platform, including account setup, frontend UI, and integration with the platform workflow.",
+      image: null,
+      githubUrl: null,
+      liveUrl: null,
+      techStack: ["Stripe Connect", "React", "Node.js", "REST APIs"],
+      featured: true,
       isPersonal: false,
       order: 4,
     },
     {
-      title: "Cancer Scan Admin Dashboard",
-      slug: "cancer-scan-dashboard",
-      summary: "Admin dashboard for a cancer scanning tool.",
-      description: "Built comprehensive admin dashboard components for a cancer scan tool with React, Styled Components, Redux, and Ant Design, focusing on improving UI consistency, data visualization, and maintainability.",
+      title: "Complaint Management System",
+      slug: "complaint-management-system",
+      summary: "Province-wide complaint management rollout across 39 field offices.",
+      description: "Led technical rollout of a complaint management system across 39 field stations and 9 divisions, including user provisioning, training, dashboards, complaint routing, escalation workflows, and digitized records.",
       image: null,
       githubUrl: null,
       liveUrl: null,
-      techStack: ["React", "Styled Components", "Redux", "Ant Design"],
-      featured: false,
+      techStack: ["Enterprise Systems", "Dashboards", "User Training", "Workflow Management"],
+      featured: true,
       isPersonal: false,
       order: 5,
+    },
+    {
+      title: "project-tree-generator",
+      slug: "project-tree-generator",
+      summary: "An npm CLI tool that generates clean directory trees for project documentation.",
+      description: "Published project-tree-generator on npm, a command-line tool that generates clean, readable directory structures for project documentation.",
+      image: null,
+      githubUrl: "https://github.com/ahmad5599/project-tree-generator",
+      liveUrl: "https://www.npmjs.com/package/project-tree-generator",
+      techStack: ["Node.js", "npm", "CLI"],
+      featured: true,
+      isPersonal: true,
+      order: 6,
+    },
+    {
+      title: "Voting App Backend",
+      slug: "voting-app-backend",
+      summary: "A secure REST API with Node.js, Express, MongoDB and JWT authentication.",
+      description: "Designed a secure voting backend using Node.js, Express.js, MongoDB, JWT authentication, and RESTful APIs.",
+      image: null,
+      githubUrl: "https://github.com/ahmad5599/Voting-Node-App",
+      liveUrl: null,
+      techStack: ["Node.js", "Express.js", "MongoDB", "JWT", "REST APIs"],
+      featured: false,
+      isPersonal: true,
+      order: 7,
+    },
+    {
+      title: "CKD Diagnostic System",
+      slug: "ckd-diagnostic-system",
+      summary: "Chronic Kidney Disease diagnostic automation using Microsoft Power Platform.",
+      description: "Developed a CKD diagnostic app with Microsoft Power Platform and custom C# plugins to automate clinical data flows and reduce manual work.",
+      image: null,
+      githubUrl: null,
+      liveUrl: null,
+      techStack: ["Microsoft Power Platform", "C#", ".NET", "Power Apps", "Power Automate"],
+      featured: false,
+      isPersonal: false,
+      order: 8,
+    },
+    {
+      title: "Cancer Scan Admin Dashboard",
+      slug: "cancer-scan-dashboard",
+      summary: "Admin dashboard components for a cancer scan platform.",
+      description: "Built React-based admin dashboard components using Redux, Styled Components, and Ant Design for a cancer scan platform.",
+      image: null,
+      githubUrl: null,
+      liveUrl: null,
+      techStack: ["React", "Redux", "Styled Components", "Ant Design"],
+      featured: false,
+      isPersonal: false,
+      order: 9,
+    },
+    {
+      title: "Logilux Event Management",
+      slug: "logilux-event-management",
+      summary: "Event management system with Laravel and Livewire.",
+      description: "Worked with QA and clients to resolve complex logic bugs and improve user experience in Logilux, an event management system built with Laravel and Livewire.",
+      image: null,
+      githubUrl: null,
+      liveUrl: null,
+      techStack: ["Laravel", "Livewire", "PHP", "REST APIs"],
+      featured: false,
+      isPersonal: false,
+      order: 10,
     },
     {
       title: "QabarSafai App",
       slug: "qabarsafai-app",
       summary: "Mobile application for Grave Maintenance & Care services.",
-      description: "Developed a cross-platform mobile application using Flutter and Firebase to connect users with grave maintenance services, using Firebase for media uploads, real-time data, and serverless backend logic.",
+      description: "Built a cross-platform Flutter application with Firebase for media storage, real-time data synchronization, and serverless backend logic.",
       image: null,
       githubUrl: null,
       liveUrl: "https://play.google.com/store/apps/details?id=com.qabarsafai.app&hl=en&pli=1",
       techStack: ["Flutter", "Firebase", "Dart"],
       featured: false,
       isPersonal: false,
-      order: 6,
+      order: 11,
     },
     {
       title: "Charity Donation Platform",
@@ -113,7 +178,7 @@ async function main() {
       techStack: ["Next.js 13", "Tailwind CSS", "Ant Design", "Firestore", "Stripe"],
       featured: false,
       isPersonal: false,
-      order: 7,
+      order: 12,
     },
     {
       title: "Mortgage Consulting Platform",
@@ -126,7 +191,7 @@ async function main() {
       techStack: ["Next.js 13", "Firebase", "Tailwind CSS"],
       featured: false,
       isPersonal: false,
-      order: 8,
+      order: 13,
     },
     {
       title: "Healthcare RCM Platform",
@@ -139,7 +204,20 @@ async function main() {
       techStack: ["Next.js 13", "Tailwind CSS", "Strapi", "PostgreSQL"],
       featured: false,
       isPersonal: false,
-      order: 9,
+      order: 14,
+    },
+    {
+      title: "Real-Time Crypto Data Platform",
+      slug: "crypto-data-platform",
+      summary: "Real-time cryptocurrency data platform with indexed caching.",
+      description: "Built a real-time crypto data platform with Next.js 12 and Ant Design, using IndexedDB caching to reduce API calls and improve page load speed.",
+      image: null,
+      githubUrl: null,
+      liveUrl: null,
+      techStack: ["Next.js 12", "Ant Design", "IndexedDB", "REST APIs"],
+      featured: false,
+      isPersonal: false,
+      order: 15,
     },
   ];
 
@@ -473,18 +551,18 @@ By combining low-code application development with custom C# plugins, teams can 
   await prisma.profile.create({
     data: {
       name: "Muhammad Ahmad Hamid",
-      title: "Software Engineer | Full Stack Developer | MERN Stack Developer",
-      bio: "Software Engineer with 3+ years of experience building scalable full-stack web applications using the MERN stack. Experienced in payment integrations, dashboards, and production systems across healthcare, fintech, and SaaS domains. Comfortable owning features end-to-end from design to deployment.",
+      title: "Full-Stack Software Engineer | React/Next.js, Node.js, AWS, Payments",
+      bio: "Full-stack software engineer with 4 years of experience building web platforms and serverless backends across fintech, healthcare, and telecom. Strong in React/Next.js, Node.js, and AWS Lambda, with hands-on work in payment integrations including Stripe Connect and Corpay. Led the rollout of a province-wide enterprise system across 39 field offices.",
       skills: [
-        "React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "React Query", "Redux Toolkit", 
-        "Context API", "HTML5", "CSS3", "Tailwind CSS", "Ant Design", "Bootstrap", "Material UI", 
-        "Responsive Design", "RESTful APIs", "PWA", "Node.js", "Express.js", "MongoDB", "PostgreSQL", 
-        "MySQL", "SQLite", "JWT", "Firebase", "Stripe", "Jest", "Git", "GitLab CI", "Prisma", 
-        "Sequelize", "Docker", "MVC", "Microservices", "Micro frontends", "Role-Based Access Control"
+        "React.js", "Next.js", "TypeScript", "JavaScript (ES6+)", "Redux Toolkit", "React Query",
+        "Vue.js", "Tailwind CSS", "Ant Design", "Node.js", "Express.js", "Go", "PHP", "Laravel",
+        "RESTful APIs", "PostgreSQL", "MySQL", "SQL Server", "MongoDB", "Firestore", "Prisma",
+        "Sequelize", "AWS Lambda", "Amazon CloudWatch", "Docker", "GitLab CI", "Jest", "DeepSource",
+        "Git", "Stripe Connect", "Corpay", "Microsoft Power Platform", "C#"
       ],
       socials: {
         github: "https://github.com/ahmad5599",
-        linkedin: "https://linkedin.com/in/ahmad-hamid",
+        linkedin: "https://www.linkedin.com/in/muhammad-ahmad-hamid/",
         email: "ahmadhamid3244@gmail.com",
         phone: "+923494468978",
         portfolio: "http://muhammad-ahmad-hamid.netlify.app"
@@ -496,18 +574,31 @@ By combining low-code application development with custom C# plugins, teams can 
   await prisma.experience.deleteMany({});
   const experiences = [
     {
+      position: "IT/AI Officer (Sub-Inspector)",
+      company: "Punjab Counter Narcotics Force",
+      location: "Lahore, Pakistan",
+      startDate: new Date("2026-08-01"),
+      description: "Led rollout of a complaint management system across 39 field stations and 9 divisions, including user provisioning, training, and dashboards for senior leadership.\n\n" +
+        "Grew digitized FIR records by 619% (113 to 813) through user training and daily technical support.\n\n" +
+        "Coordinated technical reviews with the Punjab Information Technology Board (PITB) on enterprise portals and improved complaint routing and escalation workflows.",
+      technologies: ["Enterprise Systems", "Dashboards", "Workflow Management", "User Training", "Microsoft Power Platform"],
+      order: 1
+    },
+    {
       position: "MERN Stack Developer",
       company: "Micro Data Tech Solutions",
       location: "Lahore, Pakistan",
       startDate: new Date("2024-11-01"),
-      description: "Developed a Chronic Kidney Disease (CKD) diagnostic system using Microsoft Power Platform, including Power Apps, Power Automate, Model-Driven Apps, and custom C# plugins, helping improve diagnostic workflow and reduce manual errors compared to traditional methods.\n\n" +
-        "Built admin dashboard components for a cancer scan tool with React, Styled Components, Redux, and Ant Design, improving UI consistency and maintainability.\n\n" +
-        "Set up an automated testing pipeline using Jest, DeepSource, and GitLab CI, increasing test coverage and improving code quality.\n\n" +
-        "Integrated third-party Stripe Connect API into a Luma clone for account onboarding and linking flows, along with frontend UI enhancements.\n\n" +
-        "Integrated the Corpay payment gateway into Zolvat, a multicurrency banking platform built with Go (microservices architecture) and Vue.js, enabling seamless non-Euro transactions (send and receive) in addition to existing Euro-based transfers.\n\n" +
-        "Collaborated with the QA team and directly with clients to identify and resolve bugs, implement feedback-driven improvements, and enhance overall user experience in Logilux, an event management system built with Laravel and Livewire.",
-      technologies: ["React", "Redux", "Ant Design", "Jest", "GitLab CI", "Stripe", "Power Platform", "C#", "Go", "Vue.js", "Laravel", "Livewire"],
-      order: 1
+      endDate: new Date("2026-08-01"),
+      description: "Integrated the Corpay payment gateway into Zolvat, a multi-currency banking platform built with Go microservices and Vue.js, enabling non-Euro send and receive alongside existing Euro transfers.\n\n" +
+        "Built Stripe Connect onboarding and account-linking flows for an event platform, including frontend UI work.\n\n" +
+        "Maintained serverless AWS Lambda backends for a high-traffic regional telecom chatbot on Web and WhatsApp, using CloudWatch trace-level diagnostics to resolve production errors and maintain 99.9% uptime. Built conversational flows such as VIP Roaming activation.\n\n" +
+        "Set up an automated testing pipeline with Jest, DeepSource, and GitLab CI to improve code quality and test coverage.\n\n" +
+        "Built admin dashboard components for a cancer scan platform using React, Redux, Styled Components, and Ant Design.\n\n" +
+        "Developed a Chronic Kidney Disease diagnostic app on Microsoft Power Platform with custom C# plugins to automate clinical data flows.\n\n" +
+        "Worked with QA and clients to resolve complex logic bugs in Logilux, an event management system built with Laravel and Livewire.",
+      technologies: ["React", "Redux", "Ant Design", "Jest", "GitLab CI", "Stripe", "Corpay", "AWS Lambda", "CloudWatch", "Power Platform", "C#", "Go", "Vue.js", "Laravel", "Livewire"],
+      order: 2
     },
     {
       position: "Software Engineer",
@@ -519,7 +610,7 @@ By combining low-code application development with custom C# plugins, teams can 
         "Built a charity donation platform with Next.js 13, Tailwind CSS, Ant Design, Firestore, and Stripe for secure payment processing.\n\n" +
         "Created a mortgage consulting platform with Next.js 13 and Firebase, featuring responsive service pages and a dynamic contact form.",
       technologies: ["Flutter", "Firebase", "Next.js", "Tailwind CSS", "Ant Design", "Firestore", "Stripe"],
-      order: 2
+      order: 3
     },
     {
       position: "Freelance Full Stack Developer",
@@ -529,7 +620,7 @@ By combining low-code application development with custom C# plugins, teams can 
       endDate: new Date("2024-01-01"),
       description: "Built a healthcare RCM platform using Next.js 13, Tailwind CSS, Strapi, and PostgreSQL, integrating Strapi CMS for scalable content and data management.",
       technologies: ["Next.js", "Tailwind CSS", "Strapi", "PostgreSQL"],
-      order: 3
+      order: 4
     },
     {
       position: "Junior Web Developer",
@@ -539,7 +630,7 @@ By combining low-code application development with custom C# plugins, teams can 
       endDate: new Date("2023-08-01"),
       description: "Built a crypto data platform with Next.js 12, Tailwind CSS, and Ant Design, reducing API calls by using IndexedDB caching for faster load times.",
       technologies: ["Next.js", "Tailwind CSS", "Ant Design", "IndexedDB"],
-      order: 4
+      order: 5
     }
   ];
 

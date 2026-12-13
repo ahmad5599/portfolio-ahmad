@@ -25,7 +25,7 @@ export function Footer() {
               <span className="sr-only">GitHub</span>
             </a>
             <a
-              href="https://www.linkedin.com/in/ahmad-hamid"
+              href="https://www.linkedin.com/in/muhammad-ahmad-hamid/"
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
