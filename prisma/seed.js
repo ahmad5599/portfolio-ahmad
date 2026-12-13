@@ -579,7 +579,7 @@ By combining low-code application development with custom C# plugins, teams can 
       location: "Lahore, Pakistan",
       startDate: new Date("2026-08-01"),
       description: "Led rollout of a complaint management system across 39 field stations and 9 divisions, including user provisioning, training, and dashboards for senior leadership.\n\n" +
-        "Grew digitized FIR records by 619% (113 to 813) through user training and daily technical support.\n\n" +
+        "Grew digitized FIR records by 69% (498 to 844) through user training and daily technical support.\n\n" +
         "Coordinated technical reviews with the Punjab Information Technology Board (PITB) on enterprise portals and improved complaint routing and escalation workflows.",
       technologies: ["Enterprise Systems", "Dashboards", "Workflow Management", "User Training", "Microsoft Power Platform"],
       order: 1
