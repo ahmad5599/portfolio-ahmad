@@ -15,6 +15,7 @@ const serverSchema = z.object({
 
 const clientSchema = z.object({
   NEXT_PUBLIC_GA_ID: z.string().min(1).optional(),
+  NEXT_PUBLIC_GTM_ID: z.string().min(1).optional(),
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
 });
 
@@ -54,6 +55,7 @@ export const env = {
     apiKey: envVars.RESEND_API_KEY,
     contactEmail: envVars.CONTACT_EMAIL,
   },
+  googleTagManagerId: envVars.NEXT_PUBLIC_GTM_ID,
   googleAnalyticsId: envVars.NEXT_PUBLIC_GA_ID,
   turnstile: {
     siteKey: envVars.NEXT_PUBLIC_TURNSTILE_SITE_KEY,

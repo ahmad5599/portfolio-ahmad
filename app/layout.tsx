@@ -1,6 +1,6 @@
 import { ThemeProvider } from "@/components/theme-provider";
 import { env } from "@/lib/env";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
@@ -58,7 +58,11 @@ export default function RootLayout({
         >
           <NextTopLoader color="var(--primary)" showSpinner={false} />
           {children}
-          {env.googleAnalyticsId && <GoogleAnalytics gaId={env.googleAnalyticsId} />}
+          {env.googleTagManagerId ? (
+            <GoogleTagManager gtmId={env.googleTagManagerId} />
+          ) : (
+            env.googleAnalyticsId && <GoogleAnalytics gaId={env.googleAnalyticsId} />
+          )}
         </ThemeProvider>
       </body>
     </html>
