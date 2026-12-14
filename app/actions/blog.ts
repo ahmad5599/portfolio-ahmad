@@ -48,6 +48,8 @@ export async function createPost(prevState: BlogState, formData: FormData): Prom
 
     revalidatePath("/admin/blog");
     revalidatePath("/blog");
+    revalidatePath("/");
+    revalidatePath("/blog/[slug]", "page");
     return { success: "Post created successfully" };
   } catch (error) {
     console.error("createPost error:", error);
@@ -83,6 +85,8 @@ export async function updatePost(id: string, prevState: BlogState, formData: For
 
     revalidatePath("/admin/blog");
     revalidatePath("/blog");
+    revalidatePath("/");
+    revalidatePath("/blog/[slug]", "page");
     return { success: "Post updated successfully" };
   } catch (error) {
     console.error("updatePost error:", error);
@@ -101,6 +105,8 @@ export async function deletePost(id: string): Promise<BlogState> {
 
     revalidatePath("/admin/blog");
     revalidatePath("/blog");
+    revalidatePath("/");
+    revalidatePath("/blog/[slug]", "page");
     return { success: "Post deleted successfully" };
   } catch (error) {
     console.error("deletePost error:", error);
