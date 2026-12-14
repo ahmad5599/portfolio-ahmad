@@ -16,27 +16,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://muhammad-ahmad-hamid.netlify.app";
+const siteTitle = "Muhammad Ahmad Hamid | Full-Stack Software Engineer";
+const siteDescription =
+  "Full-stack software engineer with 4 years of experience building web platforms and serverless backends across fintech, healthcare, and telecom. Experienced with React/Next.js, Node.js, AWS Lambda, payment integrations, and Go microservices.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Muhammad Ahmad Hamid | Full Stack Developer",
+    default: siteTitle,
     template: "%s | Muhammad Ahmad Hamid",
   },
-  description: "Full Stack Software Engineer specializing in the MERN stack, React, Next.js, and Node.js. Building accessible, pixel-perfect, and performant web experiences.",
-  keywords: ["Full Stack Developer", "MERN Stack", "React", "Next.js", "Node.js", "Software Engineer", "Portfolio"],
+  description: siteDescription,
+  keywords: ["Full-Stack Software Engineer", "React", "Next.js", "Node.js", "AWS", "Payments", "Portfolio"],
   authors: [{ name: "Muhammad Ahmad Hamid" }],
   creator: "Muhammad Ahmad Hamid",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://ahmadhamid.vercel.app",
-    title: "Muhammad Ahmad Hamid | Full Stack Developer",
-    description: "Full Stack Software Engineer specializing in the MERN stack, React, Next.js, and Node.js.",
+    url: siteUrl,
+    title: siteTitle,
+    description: siteDescription,
     siteName: "Muhammad Ahmad Hamid Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Ahmad Hamid | Full Stack Developer",
-    description: "Full Stack Software Engineer specializing in the MERN stack, React, Next.js, and Node.js.",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 

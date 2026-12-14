@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = env.nextauthUrl || "https://ahmadhamid.vercel.app";
+  const baseUrl = env.nextauthUrl || "https://muhammad-ahmad-hamid.netlify.app";
 
   const [projects, posts] = await Promise.all([
     prisma.project.findMany({

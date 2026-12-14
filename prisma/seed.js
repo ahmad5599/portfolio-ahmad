@@ -201,7 +201,7 @@ export async function POST(req: Request) {
 ### Summary
 Building Stripe Connect flows requires deep understanding of asynchronous status updates and secure server-to-server communication. By utilizing Next.js Server Actions and robust webhook handlers, you can build a seamless onboarding experience that keeps your database in sync.`,
       tags: ["Stripe", "Next.js", "Fintech", "Webhooks"],
-      published: true,
+      published: false,
       readTime: 6,
     },
     {
@@ -316,7 +316,7 @@ Now, anyone can run \`npx create-mern-structure my-new-project\` to bootstrap a 
 ### Conclusion
 CLI tools are the backbone of developer operations (DevOps) for frontend and backend engineers. Standardizing your folder layouts via a CLI prevents architectural drift, guarantees that security middlewares are always configured in the same place, and helps new developers onboard instantly.`,
       tags: ["Node.js", "NPM", "CLI", "MERN", "Automation"],
-      published: true,
+      published: false,
       readTime: 5,
     },
     {
@@ -400,7 +400,7 @@ Now, whenever a user updates a diagnostic record in the Model-Driven App, Datave
 ### Conclusion
 By combining low-code application development with custom C# plugins, teams can prototype user interfaces in hours while maintaining the power to execute complex, secure, and performant backend code. It represents the best of low-code productivity and professional developer flexibility.`,
       tags: ["Power Platform", "C#", ".NET", "Enterprise", "Architecture"],
-      published: true,
+      published: false,
       readTime: 8,
     },
   ];
